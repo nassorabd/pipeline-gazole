@@ -2,9 +2,11 @@ import glob
 
 import pandas as pd 
 
-def transformer():
-    # On prend le fichier le plus récent (les dates AAAA-MM-JJ se trient dans l'ordre)
-    fichier = max(glob.glob("data/raw/prix_carburants_*.csv"))
+# fichier=None : le paramètre est facultatif, s'il n'est pas donné il vaut None (rien)
+def transformer(fichier=None):
+    # Si aucun fichier n'est donné, on prend le plus récent, comme avant
+    if fichier is None:
+        fichier = max(glob.glob("data/raw/prix_carburants_*.csv"))
 
 
     # dtype={"Code postal": str} force cette colonne à rester du texte, donc le zéro du début est conservé
